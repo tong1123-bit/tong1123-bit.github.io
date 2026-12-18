@@ -1,4 +1,5 @@
 
+
 # Aaron Tong | Baseball Analytics Portfolio
 
 童羿綸｜棒球數據分析作品集
@@ -7,14 +8,49 @@
 
 ## About Me
 
-M.S. in Data Science, Taipei Medical University  
-B.S. in Electrical Engineering, National Taipei University of Technology
+- M.S. in Data Science, Taipei Medical University (2026)
+- B.S. in Electrical Engineering, National Taipei University of Technology (2024)
 
-My research focuses on applying data science and statistical methods to baseball analytics, scouting, and player development.
+Research interests: Baseball Analytics, Pitch Design, Player Evaluation, Scouting, and Defensive Strategy.
 
-## Featured Projects
+## Research Projects
 
-| Project | Research Focus |
+### ⚾ MLB Pitch Design & Pitcher Evaluation
+
+- Pitch profiling and pitch design
+- Pitch sequencing and usage strategy
+- Cross-season validation
+- Current case study: Gerrit Cole (2022–2023)
+
+[View Research](https://tong1123-bit.github.io/mlb.html)
+
+### 📊 CPBL Whiff Analysis
+
+- Master's thesis
+- 147,686 pitch observations across 510 games
+- Statistical analysis and logistic regression
+
+[View Research](https://tong1123-bit.github.io/cpbl-whiff.html)
+
+### 🏆 CPBL Defensive Positioning
+
+- 2025 competition finalist
+- Machine learning and defensive strategy
+
+[View Project](https://tong1123-bit.github.io/defensive-positioning.html)
+
+## Technical Skills
+
+Python · Pandas · NumPy · SciPy · Machine Learning · Statistical Modeling · Statcast · Data Visualization
+
+## Languages
+
+English | Traditional Chinese
+
+## Research Updates
+
+This portfolio is continuously updated with new baseball analytics research and pitcher case studies.
+
 |---|---|
 | MLB Pitch Design | Statcast, pitch profiling & sequencing |
 | CPBL Whiff Analysis | Pitch-by-pitch statistical analysis |
