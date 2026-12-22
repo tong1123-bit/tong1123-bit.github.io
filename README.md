@@ -1,5 +1,3 @@
-
-
 # Aaron Tong | Baseball Analytics Portfolio
 
 童羿綸｜棒球數據分析作品集
@@ -19,10 +17,14 @@ Research interests: Baseball Analytics, Pitch Design, Player Evaluation, Scoutin
 
 - Pitch profiling and pitch design
 - Pitch sequencing and usage strategy
-- Cross-season validation
-- Current case study: Gerrit Cole (2022–2023)
+- Cross-season validation and flight-path reconstruction
+- Current case study: **Gerrit Cole (2022–2023), W01–W05**
 
-[View Research](https://tong1123-bit.github.io/mlb.html)
+[View Research](https://tong1123-bit.github.io/mlb.html) · [Read Cole case study](https://tong1123-bit.github.io/gerrit-cole.html)
+
+**Latest update — W05 (2026-12-21):** Reconstructed four-seam/knuckle-curve flight separation for 596 consecutive FF↔KC pairs across 66 games. 415 pairs (69.6%) showed increasing geometric separation over the final 25 ft; group median plate-front gaps were 18–20 inches. This is a descriptive geometric analysis, not proof of hitter recognition, whiff effects or optimal sequencing.
+
+[W05 results and limitations](https://tong1123-bit.github.io/gerrit-cole.html#w05) · [Reproducible W05 research package](cole-w05-research.zip)
 
 ### 📊 CPBL Whiff Analysis
 
@@ -41,7 +43,7 @@ Research interests: Baseball Analytics, Pitch Design, Player Evaluation, Scoutin
 
 ## Technical Skills
 
-Python · Pandas · NumPy · SciPy · Machine Learning · Statistical Modeling · Statcast · Data Visualization
+Python · Pandas · NumPy · SciPy · Machine Learning · Statistical Modeling · Statcast · Data Visualization · Sabermetrics
 
 ## Languages
 
@@ -49,28 +51,4 @@ English | Traditional Chinese
 
 ## Research Updates
 
-This portfolio is continuously updated with new baseball analytics research and pitcher case studies.
-
-|---|---|
-| MLB Pitch Design | Statcast, pitch profiling & sequencing |
-| CPBL Whiff Analysis | Pitch-by-pitch statistical analysis |
-| CPBL Defensive Positioning | Machine learning & defensive strategy |
-
-## Technical Skills
-
-- Python, Pandas, NumPy, SciPy
-- Statistical Analysis & Machine Learning
-- Baseball Savant / Statcast
-- Data Visualization
-- Sabermetrics
-
-## Research Highlights
-
-- Analyzed 147,686 CPBL pitches in my master's thesis.
-- CPBL defensive positioning competition finalist (2025).
-- Ongoing MLB pitch design and pitching strategy research.
-
-## Portfolio Languages
-
-- English
-- Traditional Chinese (繁體中文)
+This portfolio is continuously updated with new baseball analytics research and pitcher case studies. The MLB framework is not limited to Cole.
