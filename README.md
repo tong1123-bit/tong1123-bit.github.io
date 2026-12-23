@@ -4,6 +4,8 @@
 
 [🌐 Visit My Portfolio](https://tong1123-bit.github.io/)
 
+**獨立學習工具：** [⚡ 上榜計畫｜高普考電力工程](https://tong1123-bit.github.io/exam-prep/)
+
 ## About Me
 
 - M.S. in Data Science, Taipei Medical University (2026)
