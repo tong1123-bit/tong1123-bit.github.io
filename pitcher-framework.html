@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-title-en="Cross-Pitcher Analysis | Aaron Tong" data-title-zh="跨投手分析框架｜童羿綸">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Reusable Statcast pitch design framework across five pitchers in 2022–23">
+<title>Cross-Pitcher Analysis | Aaron Tong</title>
+<link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="pitcher-framework.js" defer></script>
+<style>
+.framework-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.framework-controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 24px}
+.framework-controls label{display:grid;gap:6px;min-width:170px;font-size:.86rem;font-weight:700}
+.framework-controls select{padding:10px 34px 10px 12px;border:1px solid #aab8ca;border-radius:6px;background:#fff;color:#0a1b31;font:inherit}
+.data-status{margin:16px 0;color:#536b84}
+.case-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.case-summary .metric{padding:14px}
+.bar-cell{min-width:128px}.usage-track{height:6px;border-radius:5px;background:#dbe7f1;margin:4px 0}.usage-track span{display:block;height:100%;background:#246bb6;border-radius:5px}
+.cohort-chart{width:100%;max-width:100%;height:302px;display:block;background:#fff;border:1px solid #dde6ef;border-radius:10px}
+.framework-explorer{background:#fff;border:1px solid #dbe3ed;padding:18px;border-radius:12px}
+.framework-callout{margin:16px 0;padding:16px;background:#edf4fb;border-left:4px solid #2769ad;border-radius:4px}
+.framework-subhead{margin-top:28px}
+@media(max-width:650px){.case-summary{grid-template-columns:1fr}.framework-controls label{min-width:135px;flex:1}.framework-explorer{padding:12px}.cohort-chart{height:260px}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell nav">
+<a href="index.html" class="brand"><span class="monogram">AT<span class="mark-dot"></span></span><span class="brandname">Aaron Tong<small>BASEBALL ANALYTICS</small></span></a>
+<nav aria-label="Main navigation"><a href="index.html"><span class="en">Overview</span><span class="zh">首頁</span></a><a href="mlb.html" aria-current="page"><span class="en">MLB research</span><span class="zh">MLB 研究</span></a><a href="cpbl-whiff.html"><span class="en">CPBL thesis</span><span class="zh">中職論文</span></a><a href="defensive-positioning.html"><span class="en">Fielding</span><span class="zh">守備佈陣</span></a></nav>
+<div class="nav-end"><a class="github-link" href="https://github.com/tong1123-bit">GitHub ↗</a><div class="lang"><button type="button" id="en" aria-pressed="true">EN</button><button type="button" id="zh" aria-pressed="false">繁中</button></div></div>
+</div></header>
+<main id="main"><section class="detailhero research-hero"><div class="shell">
+<a class="crumb" href="mlb.html"><span class="en">← MLB research</span><span class="zh">← MLB 研究</span></a><span class="eyebrow">MLB / M01–M05</span>
+<h1 class="en">Cross-pitcher analysis framework</h1><h1 class="zh">跨投手球種分析框架</h1>
+<p class="intro en">One repeatable workflow, five pitchers with different arsenals. Generalize the method, not the conclusions.</p><p class="intro zh">以同一套可重現流程分析五名不同球種體系的投手。泛化研究方法，而非直接泛化 Cole 的結論。</p>
+</div></section>
+<section class="section compact"><div class="shell">
+<div class="metrics three"><div class="metric"><strong>5</strong><span class="en">Pitcher cases</span><span class="zh">投手案例</span></div><div class="metric"><strong>24,607</strong><span class="en">Valid pitches</span><span class="zh">有效投球</span></div><div class="metric"><strong>2022–23</strong><span class="en">Regular seasons</span><span class="zh">例行賽球季</span></div></div>
+<aside class="framework-callout"><b class="en">Reference validation: 596 Cole FF↔KC pairs reproduced.</b><b class="zh">基準重現：成功重現 Cole 的 596 組 FF↔KC 球對。</b><p class="note en">Individual season/order median gaps match the original W05 results to two decimals. The new candidates are selected by observed frequency, not estimated effectiveness.</p><p class="note zh">各球季／球序的中位距離與 W05 原研究一致至小數點後兩位。新案例以相鄰球對出現次數選取，並非以球種效益排序。</p></aside>
+</div></section>
+<section class="section section-muted"><div class="shell">
+<div class="section-heading"><h2 class="en">Cohort comparison</h2><h2 class="zh">跨投手比較</h2></div>
+<p class="note en">Regular-season Statcast observations. Select a season to compare sample sizes and candidate pairs; the pair combinations differ across pitchers.</p><p class="note zh">例行賽 Statcast 逐球觀察。選擇球季，比較樣本數及各投手的候選球對；不同投手的候選球種不盡相同。</p>
+<div class="framework-controls"><label><span class="en">Season</span><span class="zh">球季</span><select id="cohortYear"><option>2023</option><option>2022</option></select></label></div>
+<div class="tablewrap"><table><thead><tr><th class="en">Pitcher</th><th class="zh">投手</th><th class="en">Valid pitches</th><th class="zh">有效球</th><th class="en">Games</th><th class="zh">場次</th><th class="en">Target pair</th><th class="zh">候選球對</th><th class="en">Qualified pairs</th><th class="zh">合格球對</th><th class="en">Plate gap medians (in)</th><th class="zh">進壘距離中位數（in）</th></tr></thead><tbody id="cohortBody"></tbody></table></div>
+<noscript>Enable JavaScript to use the case comparison. The full CSV and JSON results are linked below.</noscript>
+</div></section>
+<section class="section"><div class="shell"><h2 class="en">Explore a pitcher</h2><h2 class="zh">探索投手案例</h2>
+<div id="dataStatus" class="data-status" role="status"><span class="en">Loading verified analysis…</span><span class="zh">載入已驗證分析資料…</span></div>
+<div class="framework-controls"><label><span class="en">Pitcher</span><span class="zh">投手</span><select id="casePitcher"><option value="cole">Gerrit Cole</option><option value="wheeler">Zack Wheeler</option><option value="webb">Logan Webb</option><option value="fried">Max Fried</option><option value="rogers">Tyler Rogers</option></select></label><label><span class="en">Season</span><span class="zh">球季</span><select id="caseYear"><option>2023</option><option>2022</option></select></label></div>
+<div class="case-summary" id="caseSummary"></div>
+<h3 class="en">M01 · Repertoire profile</h3><h3 class="zh">M01・球種特徵基線</h3>
+<p class="note en">Horizontal movement and release are normalized to arm-side positive; positive vertical movement is upward in catcher view. Statcast movement is not actual total drop.</p><p class="note zh">水平位移與出手點統一為臂側正值；垂直位移向上為正。Statcast 位移不是實際總下墜量。</p>
+<div class="tablewrap"><table><thead><tr><th>Pitch</th><th class="en">Usage</th><th class="zh">使用率</th><th>n</th><th>mph</th><th class="en">Arm-side (in)</th><th class="zh">臂側（in）</th><th class="en">Vertical (in)</th><th class="zh">垂直（in）</th><th class="en">Release height (in)</th><th class="zh">出手高度（in）</th></tr></thead><tbody id="profileBody"></tbody></table></div>
+<h3 class="framework-subhead en">M02 · Candidate adjacent pairs</h3><h3 class="framework-subhead zh">M02・候選相鄰球對</h3>
+<p class="note en">Same pitcher, game, plate appearance, and consecutive pitch numbers. Overlap: median normalized 2-inch-grid histogram intersection across common games with at least five pitches of each type.</p><p class="note zh">限同投手、同場、同打席且球號連續。重疊指共同場次、各球種至少五球後，以 2 英吋固定網格算出正規化直方圖交集，再取中位數。</p>
+<div class="tablewrap"><table><thead><tr><th class="en">Order</th><th class="zh">球序</th><th>n</th><th>Δ mph</th><th class="en">Release gap (in)</th><th class="zh">出手點距離（in）</th><th class="en">Vertical difference (in)</th><th class="zh">垂直位移差（in）</th><th class="en">Overlap</th><th class="zh">重疊</th></tr></thead><tbody id="pairBody"></tbody></table></div>
+<h3 class="framework-subhead en">M03 · Count and handedness</h3><h3 class="framework-subhead zh">M03・球數與左右打</h3>
+<div class="framework-explorer">
+<div class="framework-controls"><label><span class="en">Batter stance</span><span class="zh">打者站位</span><select id="caseStance"><option value="R">RHB</option><option value="L">LHB</option></select></label><label><span class="en">Pitch type</span><span class="zh">球種</span><select id="caseType"></select></label></div>
+<div class="tablewrap"><table><thead><tr><th>B/S</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody id="countBody"></tbody></table></div>
+<p class="note en">Usage is calculated using all valid pitches in each pre-pitch count/stance stratum. Cells with n &lt; 30 are flagged.</p><p class="note zh">各格為投球前球數及站位分層的使用率，以該分層有效球為分母。分母小於 30 標記為小樣本。</p>
+</div>
+<h3 class="framework-subhead en">M04 · Cross-season usage contrasts</h3><h3 class="framework-subhead zh">M04・跨季使用率差</h3>
+<p class="note en">Selected pitch type: within-season contrasts, not causal effects. Intervals are 5,000 game-cluster bootstrap draws; no multiple-comparison adjustment.</p><p class="note zh">依上方所選球種呈現各季內分層使用率差，不代表因果。以 5,000 次場次叢集重抽樣估計區間，未做多重比較校正。</p>
+<div class="tablewrap"><table><thead><tr><th class="en">Contrast</th><th class="zh">比較</th><th>2022 · Δ pp [95%]</th><th>2023 · Δ pp [95%]</th></tr></thead><tbody id="contrastBody"></tbody></table></div>
+<h3 class="framework-subhead en">M05 · Reconstructed flight separation</h3><h3 class="framework-subhead zh">M05・重建飛行軌跡分離</h3>
+<p class="note en">Medians at common longitudinal planes; the pitches reach those planes at different times. The target pair is chosen before plotting based on cross-season frequency (reference Cole FF/KC is pre-specified).</p><p class="note zh">同縱深截面的中位距離；兩球抵達截面的時間不同。除指定的 Cole FF/KC 外，候選球對在繪圖前依跨季出現次數選取。</p>
+<canvas id="gapChart" class="cohort-chart" role="img" aria-label="Median flight gaps"></canvas>
+<div class="tablewrap"><table><thead><tr><th class="en">Order</th><th class="zh">球序</th><th>n</th><th>50 ft</th><th>25 ft</th><th>0 ft</th><th class="en">Growth median (in)</th><th class="zh">增距中位數（in）</th></tr></thead><tbody id="gapBody"></tbody></table></div>
+<p class="note en">The plotted and tabulated medians are in inches. Individual-pair growth is not the difference of group medians. Geometry is not hitter recognition or proof of optimal sequencing.</p><p class="note zh">圖表中位距離單位為英吋。個別球對增距中位數不等於群組中位數相減；幾何分離並非打者辨識或最佳配球的證明。</p>
+</div></section>
+<section class="section section-muted"><div class="shell"><h2 class="en">Methods, data and reproducibility</h2><h2 class="zh">研究方法、資料與重現</h2><p class="en">The analysis covers five purposefully contrasting cases, not a representative sample of MLB. Regular-season CSVs were retrieved from Baseball Savant on 2026-12-28. Automatic calls and unclassified pitches are excluded; case-specific denominators and tracking qualification are retained.</p><p class="zh">本研究為五名具不同特徵的目的性案例，不代表 MLB 全體。2026/12/28 自 Baseball Savant 擷取例行賽 CSV，排除自動判球與未分類球，保留各案例分母及軌跡資格。</p><div class="framework-actions"><a class="button dark" href="https://github.com/tong1123-bit/tong1123-bit.github.io/tree/main/pitch-framework"><span class="en">Python, methods &amp; tests</span><span class="zh">Python、方法與測試</span> ↗</a><a class="button outline" href="pitch-framework/results/qa.csv">QA CSV</a><a class="button outline" href="pitch-framework/results/m_profile.csv">M01 CSV</a><a class="button outline" href="pitch-framework/results/m_pairs.csv">M02 CSV</a><a class="button outline" href="pitch-framework/results/m_counts.csv">M03 CSV</a><a class="button outline" href="pitch-framework/results/m_contrasts.csv">M04 CSV</a><a class="button outline" href="pitch-framework/results/m_trajectory.csv">M05 CSV</a><a class="button outline" href="pitch-framework/results/cohort-results.json">JSON</a></div></div></section>
+</main><footer><div class="shell footer"><div><b>Aaron Tong / 童羿綸</b><div class="footer-note"><span class="en">Baseball analytics · Data science · Scouting</span><span class="zh">棒球數據分析・資料科學・球探研究</span></div></div><a href="https://github.com/tong1123-bit">GitHub ↗</a><a href="mlb.html">MLB ↗</a><div>© 2026 Aaron Tong</div></div></footer></body></html>

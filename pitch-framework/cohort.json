@@ -1,0 +1,17 @@
+{
+  "seasons": [2022, 2023],
+  "pitchers": [
+    {"key":"cole","id":543037,"name":"Gerrit Cole","role":"Reference","hand":"R","target_pair":["FF","KC"]},
+    {"key":"wheeler","id":554430,"name":"Zack Wheeler","role":"Similar RHP","hand":"R"},
+    {"key":"webb","id":657277,"name":"Logan Webb","role":"Sinker/changeup-oriented","hand":"R"},
+    {"key":"fried","id":608331,"name":"Max Fried","role":"Left-handed starter","hand":"L"},
+    {"key":"rogers","id":643511,"name":"Tyler Rogers","role":"Low-slot reliever","hand":"R"}
+  ],
+  "min_overlap_per_type_per_game": 5,
+  "min_pair_per_season": 40,
+  "min_stratum": 30,
+  "max_plate_residual_in": 0.25,
+  "planes_ft_before_plate": [50,40,30,25,20,10,0],
+  "bootstrap_reps": 5000,
+  "seed": 20261228
+}
