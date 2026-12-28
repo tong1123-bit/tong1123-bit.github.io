@@ -1,3 +1,5 @@
+> **V2 update:** [Expanded cohort, 20 pitchers / 2022–2026](README-v2.md). This document preserves the V1 five-pitcher snapshot.
+
 # Cross-Pitcher Pitch Analysis Framework — 跨投手球種分析框架
 
 **Scope:** 2022–2023 MLB regular season; five purposefully contrasting pitcher cases. This generalizes the *methods* developed in the Gerrit Cole W01–W05 portfolio, not Cole's findings.

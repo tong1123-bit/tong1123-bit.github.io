@@ -1,0 +1,33 @@
+{
+  "seasons": [2022, 2023, 2024, 2025, 2026],
+  "pitchers": [
+    {"key":"cole","id":543037,"name":"Gerrit Cole","role":"Reference starter","hand":"R","target_pair":["FF","KC"]},
+    {"key":"wheeler","id":554430,"name":"Zack Wheeler","role":"Power starter","hand":"R"},
+    {"key":"webb","id":657277,"name":"Logan Webb","role":"Sinker/changeup starter","hand":"R"},
+    {"key":"fried","id":608331,"name":"Max Fried","role":"Left-handed starter","hand":"L"},
+    {"key":"rogers","id":643511,"name":"Tyler Rogers","role":"Low-slot reliever","hand":"R"},
+    {"key":"ohtani","id":660271,"name":"Shohei Ohtani","role":"Two-way starter","hand":"R"},
+    {"key":"degrom","id":594798,"name":"Jacob deGrom","role":"Power starter","hand":"R"},
+    {"key":"skubal","id":669373,"name":"Tarik Skubal","role":"Left-handed starter","hand":"L"},
+    {"key":"sale","id":519242,"name":"Chris Sale","role":"Low-slot left-handed starter","hand":"L"},
+    {"key":"burnes","id":669203,"name":"Corbin Burnes","role":"Cutter-oriented starter","hand":"R"},
+    {"key":"nola","id":605400,"name":"Aaron Nola","role":"Breaking-ball starter","hand":"R"},
+    {"key":"gausman","id":592332,"name":"Kevin Gausman","role":"Splitter-oriented starter","hand":"R"},
+    {"key":"castillo","id":622491,"name":"Luis Castillo","role":"Fastball/changeup starter","hand":"R"},
+    {"key":"valdez","id":664285,"name":"Framber Valdez","role":"Sinker-oriented left-handed starter","hand":"L"},
+    {"key":"snell","id":605483,"name":"Blake Snell","role":"Left-handed starter","hand":"L"},
+    {"key":"clase","id":661403,"name":"Emmanuel Clase","role":"Cutter-oriented reliever","hand":"R"},
+    {"key":"hader","id":623352,"name":"Josh Hader","role":"Power left-handed reliever","hand":"L"},
+    {"key":"williams","id":642207,"name":"Devin Williams","role":"Changeup-oriented reliever","hand":"R"},
+    {"key":"skenes","id":694973,"name":"Paul Skenes","role":"New-generation starter","hand":"R"},
+    {"key":"yamamoto","id":808967,"name":"Yoshinobu Yamamoto","role":"Splitter/curve starter","hand":"R"}
+  ],
+  "min_overlap_per_type_per_game": 5,
+  "min_pair_per_season": 40,
+  "min_supported_seasons": 2,
+  "min_stratum": 30,
+  "max_plate_residual_in": 0.25,
+  "planes_ft_before_plate": [50,40,30,25,20,10,0],
+  "bootstrap_reps": 5000,
+  "seed": 20261228
+}

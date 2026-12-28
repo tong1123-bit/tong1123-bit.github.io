@@ -109,7 +109,7 @@ def solve_time(y,vy,ay):
     disc=vy*vy+2*ay*delta
     with np.errstate(invalid="ignore",divide="ignore"):
         return np.where((disc>=0)&(vy<0),2*delta/(vy-np.sqrt(np.maximum(disc,0))),np.nan)
-def paths(d,planes,gate):
+def paths(d,planes,gate,plate_observation_y=FRONT):
     x,y,z,vx,vy,vz,ax,ay,az,px,pz=d[TRACK].to_numpy(float).T
     tr=solve_time(y,vy,ay);x0=x-vx*tr-.5*ax*tr**2;z0=z-vz*tr-.5*az*tr**2
     ps=[]
@@ -118,8 +118,10 @@ def paths(d,planes,gate):
         xx=x0+vx*t+.5*ax*t**2;zz=z0+vz*t+.5*az*t**2
         ps.append(np.where((target<=y)[:,None],np.column_stack([xx,zz]),np.nan))
     arr=np.stack(ps,axis=1)*12
-    idx=planes.index(0)
-    residual=np.hypot(arr[:,idx,0]-12*px,arr[:,idx,1]-12*pz)
+    # Validate against the season-specific observed plate plane; report all spatial gaps at the common front-based planes.
+    obs_t=solve_time(plate_observation_y,vy,ay)
+    obs_x=x0+vx*obs_t+.5*ax*obs_t**2;obs_z=z0+vz*obs_t+.5*az*obs_t**2
+    residual=12*np.hypot(obs_x-px,obs_z-pz)
     valid=np.isfinite(arr).all(axis=(1,2))&np.isfinite(residual)&(residual<=gate)
     return arr,valid,residual
 def choose_pair(all_pairs,override,min_n):
@@ -137,9 +139,9 @@ def bootstrap_growth(growth,games,rep,rng):
     for j,draw in enumerate(rng.integers(0,len(groups),size=(rep,len(groups)))):
         v[j]=np.median(np.concatenate([groups[i] for i in draw]))
     return [r(x) for x in np.quantile(v,[.025,.975])]
-def trajectory(d,a,target,cfg,rng):
+def trajectory(d,a,target,cfg,rng,plate_observation_y=FRONT):
     planes=cfg["planes_ft_before_plate"]
-    arr,valid,residual=paths(d,planes,cfg["max_plate_residual_in"])
+    arr,valid,residual=paths(d,planes,cfg["max_plate_residual_in"],plate_observation_y)
     qa=dict(tracking_qualified=int(valid.sum()),residual_median_in=r(med(residual),4))
     if target is None:return qa,[]
     q=a[a.unordered.eq(target)].copy()

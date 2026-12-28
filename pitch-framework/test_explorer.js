@@ -1,35 +1,35 @@
-// Dependency-free smoke test for DOM rendering, filters, and language state.
-// It does not substitute for testing a real browser renderer.
+// Dependency-free V2 UI smoke test with local snapshot files and mock DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
-const root=path.join(__dirname,'..');
-const result=JSON.parse(fs.readFileSync(path.join(__dirname,'results/cohort-results.json')));
-const callbacks={}, nodes={}, doc={documentElement:{lang:'en'}};
+const root=path.join(__dirname,'..'),callbacks={},nodes={},doc={documentElement:{lang:'en'}};
 function element(id){
   if(!nodes[id]){
     const ctx=new Proxy({}, {get:(_,k)=>()=>{},set:()=>true});
-    nodes[id]={id,value:'',innerHTML:'',textContent:'',hidden:false,
+    const node={id,value:'',textContent:'',hidden:false,attrs:{},
       addEventListener(ev,fn){(callbacks[id+':'+ev]??=[]).push(fn)},
       getBoundingClientRect(){return {width:760,height:302}},getContext(){return ctx},
-      setAttribute(){}};
+      setAttribute(k,v){this.attrs[k]=v}};
+    Object.defineProperty(node,'innerHTML',{get(){return this.html||''},set(v){this.html=v;const m=v.match(/<option(?: value="([^"]+)")?>([^<]+)<\/option>/); if(m)this.value=m[1]||m[2]}});
+    nodes[id]=node;
   }
   return nodes[id];
 }
-doc.getElementById=element;
-Object.entries({cohortYear:'2023',casePitcher:'cole',caseYear:'2023',caseStance:'R',caseType:'FF'}).forEach(([k,v])=>element(k).value=v);
-const run=(id,ev)=>callbacks[id+':'+ev].forEach(f=>f());
-const sandbox={document:doc,window:{devicePixelRatio:1,addEventListener(){}},fetch:async()=>({ok:true,json:async()=>result}),console,Error,Number,Math};
+doc.getElementById=element;element('caseStance').value='R';
+const run=(id,ev)=>Promise.all((callbacks[id+':'+ev]||[]).map(f=>f()));
+const sandbox={document:doc,window:{devicePixelRatio:1,addEventListener(){}},fetch:async url=>({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,url)))}),console,Error,Number,Math};
 vm.runInNewContext(fs.readFileSync(path.join(root,'pitcher-framework.js'),'utf8'),sandbox);
-setTimeout(()=>{
-  assert.equal((element('cohortBody').innerHTML.match(/<tr>/g)||[]).length,5);
-  assert(element('caseSummary').innerHTML.includes('3,281'));
-  element('casePitcher').value='webb';element('caseType').value='CH';run('casePitcher','change');
-  assert(element('caseSummary').innerHTML.includes('CH/SI'));
-  assert(element('gapBody').innerHTML.includes('363'));
-  element('caseYear').value='2022';run('caseYear','change');
-  assert(element('caseSummary').innerHTML.includes('3,006'));
-  element('caseStance').value='L';run('caseStance','change');
-  assert(element('countBody').innerHTML.includes('/'));
-  doc.documentElement.lang='zh-Hant';run('zh','click');
-  assert(element('caseSummary').innerHTML.includes('有效投球'));
-  console.log('PASS: cohort render, pitcher/year/stance filters, trajectory table, language mutation (mock DOM).');
-},0);
+(async()=>{
+ await new Promise(r=>setTimeout(r,50));
+ assert.equal((element('cohortBody').innerHTML.match(/<tr>/g)||[]).length,20);
+ assert(element('casePitcher').innerHTML.includes('Yoshinobu Yamamoto'));
+ assert(element('caseYear').innerHTML.includes('2026'));
+ element('casePitcher').value='yamamoto';await run('casePitcher','change');
+ assert(!element('caseYear').innerHTML.includes('2022'));
+ assert(element('caseStatus').textContent.includes('2022, 2023'));
+ element('caseYear').value='2024';await run('caseYear','change');
+ assert(element('caseSummary').innerHTML.includes('1,469'));
+ assert(element('gapBody').innerHTML.includes('→'));
+ doc.documentElement.lang='zh-Hant';await run('zh','click');
+ assert(element('caseSummary').innerHTML.includes('有效投球'));
+ assert(element('caseJson').attrs.href.endsWith('yamamoto.json'));
+ console.log('PASS V2: twenty cases, lazy pitcher fetch, missing-year handling, year/language changes, per-player download');
+})().catch(e=>{console.error(e);process.exitCode=1});

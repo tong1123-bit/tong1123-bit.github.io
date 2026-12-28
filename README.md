@@ -33,6 +33,10 @@ Research interests: Baseball Analytics, Pitch Design, Player Evaluation, Scoutin
 
 [Interactive cross-pitcher explorer](https://tong1123-bit.github.io/pitcher-framework.html) · [Python, methods, tests and outputs](pitch-framework/)
 
+**Expanded cohort V2 — 2026-12-28:** 20 pitchers, 2022–2026, 93 observed pitcher-seasons, 193,935 valid pitches and 31,636 qualified candidate pairs. The 2026 ABS-related plate-observation definition change is handled by validating at the plate midpoint while retaining front-referenced comparison planes.
+
+[Expanded framework V2 methodology](pitch-framework/README-v2.md) · [Live explorer](https://tong1123-bit.github.io/pitcher-framework.html)
+
 ### 📊 CPBL Whiff Analysis
 
 - Master's thesis
