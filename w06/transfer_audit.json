@@ -1,0 +1,50 @@
+{
+  "source": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=808967&game_date_gt=2025-03-18&game_date_lt=2025-09-28&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+  "snapshot_sha256": "e8c4764976c2d29a048c7d05ecc37405ad32508912eaca36d3779ab6a0b1616b",
+  "snapshot_fetched_at_taipei": "2026-12-28T19:55:19+08:00",
+  "rows": 2792,
+  "physical_pitches": 2789,
+  "game_count": 30,
+  "recorded_plate_appearances": 687,
+  "nonfirst_event_links": 2105,
+  "links_with_automatic_endpoint": 4,
+  "physical_links_with_number_gap": 0,
+  "consecutive_physical_links_batter_changed": 0,
+  "consecutive_same_batter_physical_links_after_pa_result": 0,
+  "accepted_pairs": 2101,
+  "rejected_pairs": 4,
+  "player": "Yoshinobu Yamamoto",
+  "pitcher_mlbam": 808967,
+  "team": "LAD",
+  "season": 2025,
+  "query_dates": [
+    "2025-03-18",
+    "2025-09-28"
+  ],
+  "observed_dates": [
+    "2025-03-18",
+    "2025-09-25"
+  ],
+  "counts_by_pitch_type": {
+    "CU": 491,
+    "FC": 311,
+    "FF": 982,
+    "FS": 710,
+    "SI": 217,
+    "SL": 77,
+    "ST": 1
+  },
+  "max_plate_error_in": 0.25,
+  "nonfinite_trajectory_rows": 0,
+  "pitches_failing_plate_gate": 0,
+  "target_pairs_by_direction": {
+    "FF \u2192 FS": {
+      "candidates": 209,
+      "retained": 209
+    },
+    "FS \u2192 FF": {
+      "candidates": 186,
+      "retained": 186
+    }
+  }
+}

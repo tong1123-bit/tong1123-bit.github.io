@@ -1,0 +1,4 @@
+reference,y_ft_from_rear_tip,n,median_x_error_in,median_z_error_in,median_radial_error_in,p95_radial_error_in,max_radial_error_in
+rear_tip,0.000000,2789,0.405939,-1.823612,1.932456,3.442680,4.327115
+halfway,0.708333,2789,0.204442,-0.905558,0.963884,1.704496,2.179046
+front,1.416667,2789,0.001783,0.001600,0.047354,0.072243,0.086931
