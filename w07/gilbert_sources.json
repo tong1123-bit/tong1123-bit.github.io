@@ -1,0 +1,42 @@
+[
+  {
+    "year": 2021,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2021-03-01&game_date_lt=2021-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2021_savant.csv",
+    "bytes": 1357428,
+    "sha256": "4cadebeeab2e54d78db4fa04760a121191074b1d8993b8ed7ef49f5b33c35bab",
+    "retrieved_utc": "2026-12-29T06:50:47.094594+00:00"
+  },
+  {
+    "year": 2022,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2022-03-01&game_date_lt=2022-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2022_savant.csv",
+    "bytes": 1936302,
+    "sha256": "83153fcc13c3f48779412f17c44eb30fc6402aaf8278271e782c08c6d6247646",
+    "retrieved_utc": "2026-12-29T06:50:48.140520+00:00"
+  },
+  {
+    "year": 2023,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2023-03-01&game_date_lt=2023-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2023_savant.csv",
+    "bytes": 1943503,
+    "sha256": "f9f566690ed582ae0e836498c14090d4ac4c34fccff4f311e205e63abc011d47",
+    "retrieved_utc": "2026-12-29T06:50:47.696667+00:00"
+  },
+  {
+    "year": 2024,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2024-03-01&game_date_lt=2024-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2024_savant.csv",
+    "bytes": 2089700,
+    "sha256": "c9ac9b033753d5529a8274719656653409dd2ee69a66861c71d2e94ad17c6d15",
+    "retrieved_utc": "2026-12-29T06:50:48.053439+00:00"
+  },
+  {
+    "year": 2025,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2025-03-01&game_date_lt=2025-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2025_savant.csv",
+    "bytes": 1477290,
+    "sha256": "afbf9d9305dbd604f4eda8c023c8aec77966f0a9644c1f28deb0f9d0616a29c3",
+    "retrieved_utc": "2026-12-29T06:50:46.502464+00:00"
+  }
+]
