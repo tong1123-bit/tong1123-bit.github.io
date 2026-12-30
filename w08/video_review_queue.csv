@@ -1,0 +1,11 @@
+case,stand,game_date,home_team,away_team,game_pk,at_bat_number,pitch_number,batter,balls,strikes,pitch_type,release_speed,plate_z,sz_bot,description,gamefeed_url
+first_FF,L,2026-03-26,SEA,CLE,823163,1,1,680757,0,0,FF,95.3,2.6473513807898885,1.525,called_strike,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+first_SL,L,2026-03-26,SEA,CLE,823163,11,1,682177,0,0,SL,86.3,1.2090223052703846,1.614,swinging_strike,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+ahead_SL,L,2026-03-26,SEA,CLE,823163,2,2,800050,1,0,SL,86.6,1.092198880005792,1.685,swinging_strike,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+low_FS_taken_ball,L,2026-03-26,SEA,CLE,823163,9,3,666310,0,2,FS,79.3,0.222886278332421,1.559,ball,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+low_FS_whiff,L,2026-03-26,SEA,CLE,823163,4,7,700932,1,2,FS,82.0,-0.0372934357160947,1.609,swinging_strike_blocked,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+first_FF,R,2026-03-26,SEA,CLE,823163,10,1,656555,0,0,FF,94.1,2.4766333311577085,1.683,swinging_strike,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+first_SL,R,2026-03-26,SEA,CLE,823163,31,1,672356,0,0,SL,84.7,2.454271731600156,1.636,foul,https://baseballsavant.mlb.com/gamefeed?gamePk=823163
+ahead_SL,R,2026-04-06,TEX,SEA,822918,20,2,673962,1,0,SL,87.1,1.038306903736312,1.647,foul,https://baseballsavant.mlb.com/gamefeed?gamePk=822918
+low_FS_taken_ball,R,2026-03-31,SEA,NYY,823158,2,4,592450,1,2,FS,81.9,0.4788280048669264,1.778,ball,https://baseballsavant.mlb.com/gamefeed?gamePk=823158
+low_FS_whiff,R,2026-03-31,SEA,NYY,823158,38,7,592450,3,2,FS,79.6,1.3632622842185973,1.778,swinging_strike,https://baseballsavant.mlb.com/gamefeed?gamePk=823158

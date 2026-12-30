@@ -1,0 +1,19 @@
+[
+  {
+    "year": 2025,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2025-03-01&game_date_lt=2025-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2025_savant.csv",
+    "bytes": 1477290,
+    "sha256": "afbf9d9305dbd604f4eda8c023c8aec77966f0a9644c1f28deb0f9d0616a29c3",
+    "retrieved_utc": "2026-12-29T06:50:46.502464+00:00"
+  },
+  {
+    "year": 2026,
+    "url": "https://baseballsavant.mlb.com/statcast_search/csv?all=true&player_type=pitcher&pitchers_lookup%5B%5D=669302&game_date_gt=2026-03-01&game_date_lt=2026-11-01&hfGT=R%7C&group_by=name&min_pitches=0&min_results=0&min_pas=0&type=details",
+    "file": "gilbert_2026_savant.csv",
+    "bytes": 2023655,
+    "sha256": "db3148e49ed6c0631ebb1338564f2306bb7e3d8c8fc6cdd553494dafd9bcb918",
+    "retrieved_utc": "2026-12-30T08:16:00+00:00",
+    "retrieved_time_precision": "approximately minute"
+  }
+]

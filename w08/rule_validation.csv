@@ -1,0 +1,8 @@
+rule,side,both_years_pass
+R1,L,False
+R1,R,True
+R2,L,False
+R2,R,False
+R3,L,True
+R3,R,True
+R4,All,True
